@@ -13,7 +13,7 @@ main{max-width:920px;margin:0 auto;padding:56px 24px}
 h1{font-size:clamp(30px,5vw,48px);line-height:1.2;margin:8px 0 12px}
 .k{color:var(--accent);font-weight:700;letter-spacing:.1em;font-size:13px}
 .lead{color:var(--muted);font-size:18px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:28px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:28px}
 a.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;color:var(--ink);text-decoration:none;transition:transform .15s,border-color .15s}
 a.card:hover{transform:translateY(-2px);border-color:var(--accent)}
 a.card b{display:block;font-size:19px;margin-bottom:4px}
@@ -22,6 +22,7 @@ a.main{background:var(--soft);border-color:var(--accent)}
 .flow{margin-top:32px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;font-size:15px}
 .flow code{font-family:inherit;color:var(--accent);font-weight:700}
 footer{margin-top:28px;color:var(--muted);font-size:13px}
+@media (max-width:600px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -32,7 +33,6 @@ footer{margin-top:28px;color:var(--muted);font-size:13px}
   <div class="grid">
     <a class="card main" href="slides/"><b>📽 教學簡報</b><span>15 張，給沒養過寵物的人看</span></a>
     <a class="card" href="viewer.html?f=wiki/index.md"><b>📚 LLM Wiki</b><span>10 頁知識頁＋8 篇原始筆記</span></a>
-    <a class="card" href="viewer.html?f=docs/workflow.md"><b>🔁 流程圖與檢查紀錄</b><span>Loop / Graph、check.py 執行紀錄、語意審查</span></a>
   </div>
   <footer>衛教用途，不能取代獸醫診斷。原始資料筆記為重點改寫，原文請見各來源連結。</footer>
 </main>
