@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>毛孩不能吃的食物</title>
+<meta name="description" content="教學簡報：哪些人類食物不能給貓狗吃？為什麼？吃到了怎麼辦？內容全部來自寵物危險食物 LLM Wiki。">
+<style>
+:root{
+  --bg:#fbf7f1; --card:#ffffff; --ink:#2b2420; --muted:#7a6d63; --line:#eadfd3;
+  --accent:#d9622b; --accent-soft:#fde8dc; --ok:#2f8f5b; --ok-soft:#e1f3e8;
+  --warn:#c98a00; --warn-soft:#fff3d1; --bad:#c43d3d; --bad-soft:#fbe3e3; --blue:#2f6fb3; --blue-soft:#e3eefa;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1c1917; --card:#26221f; --ink:#f3ece6; --muted:#b3a69b; --line:#3b3430;
+    --accent:#f0874f; --accent-soft:#3d2a20; --ok:#5cc48a; --ok-soft:#1f3328; --warn:#e6b23a; --warn-soft:#3a3120;
+    --bad:#ef7676; --bad-soft:#3d2424; --blue:#7fb2ea; --blue-soft:#1f2c3b;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1c1917; --card:#26221f; --ink:#f3ece6; --muted:#b3a69b; --line:#3b3430;
+  --accent:#f0874f; --accent-soft:#3d2a20; --ok:#5cc48a; --ok-soft:#1f3328; --warn:#e6b23a; --warn-soft:#3a3120;
+  --bad:#ef7676; --bad-soft:#3d2424; --blue:#7fb2ea; --blue-soft:#1f2c3b;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.6;overflow:hidden}
+.deck{height:100%;position:relative}
+.slide{position:absolute;inset:0;display:none;padding:56px 72px 88px;overflow-y:auto}
+.slide.active{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.inner{max-width:1040px;margin:0 auto}
+.kicker{font-size:14px;letter-spacing:.12em;color:var(--accent);font-weight:700;text-transform:uppercase;margin:0 0 6px}
+h1{font-size:clamp(34px,5.4vw,60px);line-height:1.15;margin:0 0 16px}
+h2{font-size:clamp(26px,3.6vw,40px);line-height:1.2;margin:0 0 20px}
+h3{font-size:20px;margin:0 0 8px}
+p,li,td,th{font-size:clamp(16px,1.6vw,20px)}
+.lead{font-size:clamp(18px,2vw,24px);color:var(--muted)}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.card ul{margin:0;padding-left:1.2em}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;margin-bottom:8px}
+.t-bad{background:var(--bad-soft);color:var(--bad)} .t-warn{background:var(--warn-soft);color:var(--warn)}
+.t-ok{background:var(--ok-soft);color:var(--ok)} .t-blue{background:var(--blue-soft);color:var(--blue)}
+.big{font-size:clamp(40px,6vw,72px);font-weight:800;color:var(--accent);line-height:1}
+.ladder{display:flex;flex-direction:column;gap:10px}
+.rung{display:grid;grid-template-columns:140px 1fr 150px;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.rung b{font-size:19px}
+.track{height:10px;border-radius:5px;background:var(--line)}
+.bar{height:10px;border-radius:5px;background:var(--accent)}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--accent-soft)}
+.timeline{position:relative;margin:24px 0 8px;padding-top:8px}
+.tl-row{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center;margin-bottom:12px}
+.tl-track{position:relative;height:34px;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.tl-seg{position:absolute;top:4px;bottom:4px;border-radius:6px;font-size:13px;color:#fff;display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden}
+.tl-axis{display:grid;grid-template-columns:120px 1fr;gap:12px;font-size:13px;color:var(--muted)}
+.tl-axis div:last-child{display:flex;justify-content:space-between}
+.src{position:absolute;left:72px;bottom:28px;font-size:13px;color:var(--muted)}
+.quiz button{font:inherit;font-size:18px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;margin:4px 6px 4px 0}
+.quiz button.right{background:var(--ok-soft);border-color:var(--ok)}
+.quiz button.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.quiz .why{display:none;margin-top:8px;color:var(--muted)}
+.quiz .q.done .why{display:block}
+.q{margin-bottom:18px}
+nav.ctrl{position:fixed;right:20px;bottom:18px;display:flex;gap:8px;align-items:center;z-index:5}
+nav.ctrl button{font:inherit;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:18px}
+#count{font-size:14px;color:var(--muted);min-width:56px;text-align:center}
+.progress{position:fixed;left:0;top:0;height:4px;background:var(--accent);transition:width .3s;z-index:5}
+.emoji{font-size:56px}
+.tl-list{display:none;margin:8px 0 0;padding-left:1.2em}
+.callout{border-left:5px solid var(--accent);background:var(--accent-soft);padding:14px 18px;border-radius:8px;margin-top:16px}
+@media (max-width:640px){
+  .slide{padding:32px 16px 96px}
+  .src{left:16px;bottom:70px}
+  .rung{grid-template-columns:96px 1fr;}
+  .rung span{grid-column:1/-1}
+  .rung b{font-size:17px}
+  .tl-row,.tl-axis{grid-template-columns:84px 1fr}
+  .tl-seg{font-size:0;padding:0}
+  .tl-list{display:block}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="bar"></div>
+<main class="deck" id="deck">
+
+<!-- 1 封面 -->
+<section class="slide">
+  <div class="inner" style="padding-top:8vh">
+    <div class="emoji">🐶🍫🐱🧅</div>
+    <p class="kicker nocheck">教學簡報 · 寵物危險食物 LLM Wiki</p>
+    <h1>這個人類能吃，<br>毛孩可以吃嗎？</h1>
+    <p class="lead">巧克力、木糖醇、葡萄、洋蔥——為什麼有毒、吃多少會出事、吃到了怎麼辦</p>
+    <p class="lead" style="font-size:16px">← → 方向鍵或點右下角按鈕換頁</p>
+  </div>
+</section>
+
+<!-- 2 學習目標 -->
+<section class="slide">
+  <div class="inner">
+    <p class="kicker nocheck">今天的目標</p>
+    <h2>看完這份簡報，你會知道</h2>
+    <div class="grid g2">
+      <div class="card"><h3>① 為什麼</h3><p>人能吃的東西，為什麼到了貓狗身上會變成毒</p></div>
+      <div class="card"><h3>② 四大地雷</h3><p>巧克力、木糖醇、葡萄、洋蔥大蒜的毒性與症狀</p></div>
+      <div class="card"><h3>③ 貓狗不同</h3><p>不能把狗的規則直接套到貓身上</p></div>
+      <div class="card"><h3>④ 怎麼辦</h3><p>誤食後該做什麼、不該做什麼</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 核心觀念 -->
+<section class="slide">
+  <div class="inner">
+    <p class="kicker nocheck">核心觀念</p>
+    <h2>毒性 ＝ 物種 × 劑量 × 體重</h2>
+    <p class="lead" data-wiki="overview.md">同一種東西，在不同物種體內的代謝方式不一樣。劑量要看「每公斤體重」吃了多少：同一塊巧克力，大狗可能沒事，小狗可能出事。</p>
+    <div class="grid g2" style="margin-top:18px" data-wiki="overview.md">
+      <div class="card"><span class="tag t-bad">排不掉</span><p>狗代謝可可鹼很慢，半衰期約 17.5 小時，會在體內累積。</p></div>
+      <div class="card"><span class="tag t-bad">反應過度</span><p>人吃木糖醇不會刺激胰島素；狗會大量釋放胰島素 → 低血糖。</p></div>
+      <div class="card"><span class="tag t-warn">缺少工具</span><p>狗缺乏有機酸轉運蛋白，酒石酸可能卡在腎臟（葡萄）。</p></div>
+      <div class="card"><span class="tag t-warn">缺乏酵素</span><p>乳糖酶不足，喝牛奶容易拉肚子。</p></div>
+    </div>
+  </div>
+  <p class="src">Wiki：overview.md</p>
+</section>
+
+<!-- 4 四大地雷 -->
+<section class="slide">
+  <div class="inner">
+    <p class="kicker nocheck">為什麼先講這四個</p>
+    <h2>台灣急診最常見的四大地雷</h2>
+    <div data-wiki="overview.md">
+      <p class="big">6 成以上</p>
+      <p class="lead">某台灣動物醫院急診一年至少 200 個誤食案例，超過 6 成是這四種：</p>
+    </div>
+    <div class="grid g3" style="margin-top:12px">
+      <div class="card"><div class="emoji">🍫</div><h3>巧克力</h3></div>
+      <div class="card"><div class="emoji">🍬</div><h3>木糖醇</h3></div>
+      <div class="card"><div class="emoji">🍇</div><h3>葡萄</h3></div>
+      <div class="card"><div class="emoji">🧅</div><h3>洋蔥、大蒜</h3></div>
+    </div>
+  </div>
+  <p class="src">Wiki：overview.md</p>
+</section>
+
+<!-- 5 巧克力 -->
+<section class="slide">
+  <div class="inner">
+    <p class="kicker nocheck">地雷 1</p>
+    <h2>🍫 巧克力：越黑越危險</h2>
+    <div class="grid g2">
+      <div class="card" data-wiki="chocolate.md">
+        <h3>毒在哪</h3>
+        <ul>
+          <li>可可鹼（theobromine）＋咖啡因，可可鹼是咖啡因的 3–10 倍</li>
+          <li>烘焙巧克力、可可粉 &gt; 黑巧克力 &gt; 牛奶巧克力 &gt; 白巧克力</li>
+          <li>通常 6–12 小時後出現症狀，嚴重可持續 72 小時</li>
+        </ul>
+      </div>
+      <div data-wiki="chocolate.md">
+        <h3>劑量階梯（狗，每公斤體重）</h3>
+        <div class="ladder">
+          <div class="rung"><b>20 mg/kg</b><div class="track"><div class="bar" style="width:25%"></div></div><span>嘔吐、腹瀉、多喝水</span></div>
+          <div class="rung"><b>40–50 mg/kg</b><div class="track"><div class="bar" style="width:50%"></div></div><span>心臟受影響</span></div>
+          <div class="rung"><b>≥ 60 mg/kg</b><div class="track"><div class="bar" style="width:75%"></div></div><span>癲癇</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="callout" data-wiki="chocolate.md">個體差異很大，<strong>不要自己換算克數</strong>——吃到就先打電話給動物醫院。</p>
+  </div>
+  <p class="src">Wiki：chocolate.md（Merck 獸醫手冊、ASPCA、上弦動物醫院）</p>
+</section>
+
+<!-- 6 木糖醇 -->
+<section class="slide">
+  <div class="inner">
+    <p class="kicker nocheck">地雷 2</p>
+    <h2>🍬 木糖醇：藏在「無糖」裡的毒</h2>
+    <div class="grid g2">
+      <div class="card" data-wiki="xylitol.md">
+        <h3>藏在哪裡</h3>
+        <ul>
+          <li>無糖口香糖、薄荷糖、無糖花生醬、無糖甜點</li>
+          <li>人用牙膏、漱口水、咀嚼維他命、止咳糖漿</li>
+          <li>別名：樺木糖 birch sugar</li>
+        </ul>
+      </div>
+      <div class="card" data-wiki="xylitol.md">
+        <h3>對狗做了什麼</h3>
+        <ul>
+          <li>大量釋放胰島素 → 血糖急降</li>
+          <li>超過約 100 mg/kg → 低血糖</li>
+          <li>超過 500 mg/kg → 可能肝衰竭</li>
+          <li>最快 30 分鐘內發作，口香糖可能延後 12–18 小時</li>
+        </ul>
+      </div>
+    </div>
+    <p class="callout" data-wiki="xylitol.md">貓不會因木糖醇中毒，但<strong>狗會</strong>。給狗吃花生醬包藥前，先看成分表！</p>
+  </div>
+  <p class="src">Wiki：xylitol.md（FDA、Merck 獸醫手冊）</p>
+</section>
+
+<!-- 7 葡萄 -->
+<section class="slide">
+  <div class="inner">
+    <p class="kicker nocheck">地雷 3</p>
+    <h2>🍇 葡萄、葡萄乾：傷腎，而且原因還沒完全搞清楚</h2>
+    <div class="grid g2">
+      <div class="card" data-wiki="grapes.md">
+        <h3>吃多少會危險</h3>
+        <p class="big">1 顆</p>
+        <p>每 4.5 kg 體重超過 1 顆，就可能有腎臟風險。台灣動物醫院的說法是「沒有安全劑量」。</p>
+      </div>
+      <div class="card" data-wiki="grapes.md">
+        <h3>為什麼、會怎樣</h3>
+        <ul>
+          <li>可能是酒石酸（tartaric acid），仍未定論</li>
+          <li>6–12 小時內嘔吐、腹瀉</li>
+          <li>24–72 小時內可能變成無尿的腎衰竭</li>
+          <li>葡萄乾、羅望子也算</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <p class="src">Wiki：grapes.md（Merck 獸醫手冊、ASPCA、上弦動物醫院）</p>
+</section>
+
+<!-- 8 洋蔥 -->
+<section class="slide">
+  <div class="inner">
+    <p class="kicker nocheck">地雷 4</p>
+    <h2>🧅 洋蔥、大蒜、蔥、韭菜：會「延遲」的毒</h2>
+    <div class="grid g2">
+      <div class="card" data-wiki="allium.md">
+        <h3>毒在哪</h3>
+        <ul>
+          <li>含硫化合物破壞紅血球 → 溶血性貧血</li>
+          <li>大蒜毒性是洋蔥的 3–5 倍</li>
+          <li>生的、熟的、蒜粉、洋蔥粉、湯粉包都有毒</li>
+          <li>延伸提醒：台灣料理常用的油蔥酥、蔥花、蒜頭也屬於這一類</li>
+        </ul>
+      </div>
+      <div class="card" data-wiki="allium.md">
+        <h3>多少會中毒</h3>
+        <ul>
+          <li>🐱 貓：生洋蔥 5 g/kg，甚至不到一茶匙熟洋蔥</li>
+          <li>🐶 狗：生洋蔥 15–30 g/kg</li>
+        </ul>
+        <h3 style="margin-top:12px">什麼時候發作</h3>
+        <p>溶血通常在 3–5 天後。吃完看起來沒事 ≠ 沒事。</p>
+      </div>
+    </div>
+  </div>
+  <p class="src">Wiki：allium.md（Merck 獸醫手冊、上弦動物醫院）</p>
+</section>
+
+<!-- 9 時間軸 -->
+<section class="slide">
+  <div class="inner">
+    <p class="kicker nocheck">比較一下</p>
+    <h2>⏱ 症狀什麼時候出現？</h2>
+    <p class="lead">共同點：<strong>很多毒是延遲發作</strong>，不能「等症狀再說」。</p>
+    <div class="timeline">
+      <div class="tl-row" data-wiki="xylitol.md"><b>木糖醇</b><div class="tl-track"><div class="tl-seg" style="left:0;width:9%;background:var(--bad)">30 分鐘內</div><div class="tl-seg" style="left:25%;width:25%;background:var(--warn)">肝損傷 24–48 小時</div></div></div>
+      <div class="tl-row" data-wiki="chocolate.md"><b>巧克力</b><div class="tl-track"><div class="tl-seg" style="left:6%;width:12%;background:var(--bad)">6–12 小時</div></div></div>
+      <div class="tl-row" data-wiki="grapes.md"><b>葡萄</b><div class="tl-track"><div class="tl-seg" style="left:6%;width:12%;background:var(--warn)">6–12 小時 吐</div><div class="tl-seg" style="left:25%;width:50%;background:var(--bad)">腎衰 24–72 小時</div></div></div>
+      <div class="tl-row" data-wiki="allium.md"><b>洋蔥</b><div class="tl-track"><div class="tl-seg" style="left:75%;width:25%;background:var(--bad)">溶血 3–5 天</div></div></div>
+      <div class="tl-axis nocheck"><div></div><div><span>吃下</span><span>1 天</span><span>2 天</span><span>3 天</span><span>5 天</span></div></div>
+    </div>
+    <ul class="tl-list">
+      <li data-wiki="xylitol.md">木糖醇：低血糖最快 30 分鐘內；肝損傷 24–48 小時</li>
+      <li data-wiki="chocolate.md">巧克力：6–12 小時</li>
+      <li data-wiki="grapes.md">葡萄：6–12 小時嘔吐；腎衰 24–72 小時</li>
+      <li data-wiki="allium.md">洋蔥：溶血 3–5 天</li>
+    </ul>
+  </div>
+  <p class="src">Wiki：xylitol.md、chocolate.md、grapes.md、allium.md</p>
+</section>
+
+<!-- 10 其他食物 -->
+<section class="slide">
+  <div class="inner">
+    <p class="kicker nocheck">還有這些</p>
+    <h2>其他要小心的食物</h2>
+    <table data-wiki="other-foods.md">
+      <tr><th>食物</th><th>問題</th></tr>
+      <tr><td>🍺 酒精、生麵糰</td><td>酒精中毒；麵糰在胃裡膨脹、還會產生酒精</td></tr>
+      <tr><td>🌰 夏威夷豆</td><td>狗虛弱、走路不穩、發抖、體溫過高（通常 12 小時內）</td></tr>
+      <tr><td>🥛 牛奶</td><td>乳糖酶不足 → 拉肚子</td></tr>
+      <tr><td>🍗 煮過的骨頭</td><td>容易裂開，刺傷或阻塞腸胃</td></tr>
+      <tr><td>🧂 太鹹的食物</td><td>口渴、電解質異常，嚴重會癲癇</td></tr>
+      <tr><td>🥩 生肉、生蛋</td><td>沙門氏菌、大腸桿菌</td></tr>
+    </table>
+  </div>
+  <p class="src">Wiki：other-foods.md（ASPCA、中華民國保護動物協會）</p>
+</section>
+
+<!-- 11 貓狗不同 -->
+<section class="slide">
+  <div class="inner">
+    <p class="kicker nocheck">別搞混</p>
+    <h2>🐶 vs 🐱 狗和貓不一樣</h2>
+    <table data-wiki="cat-vs-dog.md">
+      <tr><th>食物</th><th>🐶 狗</th><th>🐱 貓</th></tr>
+      <tr><td>木糖醇</td><td><span class="tag t-bad">危險</span> 低血糖、肝損傷</td><td><span class="tag t-ok">沒有中毒報告</span></td></tr>
+      <tr><td>葡萄</td><td><span class="tag t-bad">危險</span> 腎衰竭</td><td><span class="tag t-warn">證據不足</span> 只有傳聞，仍不要給</td></tr>
+      <tr><td>洋蔥大蒜</td><td><span class="tag t-bad">危險</span> 15–30 g/kg</td><td><span class="tag t-bad">更危險</span> 5 g/kg</td></tr>
+      <tr><td>巧克力</td><td><span class="tag t-bad">最常中毒</span></td><td><span class="tag t-bad">也會中毒</span></td></tr>
+    </table>
+    <p class="callout">網路上常見「葡萄對貓狗都很毒」——我們的 Wiki 查證後發現，<strong>已發表的病例只有狗</strong>。</p>
+  </div>
+  <p class="src">Wiki：cat-vs-dog.md、conflicts.md</p>
+</section>
+
+<!-- 12 誤食怎麼辦 -->
+<section class="slide">
+  <div class="inner">
+    <p class="kicker nocheck">最重要的一頁</p>
+    <h2>🚑 吃到了怎麼辦？</h2>
+    <div class="grid g2">
+      <div class="card" data-wiki="first-aid.md">
+        <span class="tag t-ok">✅ 要做</span>
+        <ul>
+          <li>拍包裝（成分、重量）、估算吃多少、記下時間</li>
+          <li>立刻打給動物醫院，邊出發邊打</li>
+          <li>不要等症狀：很多毒會延遲</li>
+          <li>黃金催吐期約吃下後 2 小時內（由獸醫判斷）</li>
+        </ul>
+      </div>
+      <div class="card" data-wiki="first-aid.md">
+        <span class="tag t-bad">❌ 不要做</span>
+        <ul>
+          <li>自己用雙氧水、鹽水、油催吐（貓會中毒、狗可能吸入性肺炎）</li>
+          <li>餵牛奶、食物、鹽或油</li>
+        </ul>
+        <p style="margin-top:12px;color:var(--muted)">參考費用：單純催吐＋觀察 3,500–8,000 元；腎/肝衰竭住院 5–12 萬。</p>
+      </div>
+    </div>
+  </div>
+  <p class="src">Wiki：first-aid.md（上弦動物醫院、ASPCA、Merck）</p>
+</section>
+
+<!-- 13 預防 -->
+<section class="slide">
+  <div class="inner">
+    <p class="kicker nocheck">預防勝於治療</p>
+    <h2>🏠 家裡這樣做</h2>
+    <div class="grid g3" data-wiki="first-aid.md">
+      <div class="card"><h3>🛋 茶几淨空</h3><p>巧克力、口香糖、葡萄不要放在寵物搆得到的地方</p></div>
+      <div class="card"><h3>🗑 廚餘加蓋</h3><p>煮飯時把寵物隔開，剩菜（尤其有蔥蒜）收好</p></div>
+      <div class="card"><h3>🎒 訪客包包</h3><p>口香糖、藥品常從客人包包裡被翻出來</p></div>
+      <div class="card"><h3>🏷 看成分</h3><p>「無糖」產品先找木糖醇；寵物只用寵物牙膏</p></div>
+    </div>
+  </div>
+  <p class="src">Wiki：first-aid.md</p>
+</section>
+
+<!-- 14 小測驗 -->
+<section class="slide">
+  <div class="inner quiz">
+    <p class="kicker nocheck">小測驗</p>
+    <h2>✏️ 考考你</h2>
+    <div class="q" data-wiki="xylitol.md">
+      <p><b class="nocheck">Q1.</b> 朋友想用「無糖花生醬」包藥給狗吃，你會？</p>
+      <button data-a="1">直接用，花生醬很安全</button><button data-a="0">先看成分有沒有木糖醇</button>
+      <p class="why">無糖產品可能含木糖醇，狗吃了會低血糖。</p>
+    </div>
+    <div class="q" data-wiki="allium.md">
+      <p><b class="nocheck">Q2.</b> 貓偷吃了一點蔥爆牛肉，現在活蹦亂跳，所以沒事？</p>
+      <button data-a="1">對，沒症狀就沒事</button><button data-a="0">不一定，溶血可能幾天後才出現</button>
+      <p class="why">洋蔥類的溶血通常在 3–5 天後才出現，吃完沒事不代表沒事。</p>
+    </div>
+    <div class="q" data-wiki="first-aid.md">
+      <p><b class="nocheck">Q3.</b> 狗剛吃了一串葡萄，最好的做法是？</p>
+      <button data-a="1">灌鹽水讓牠吐出來</button><button data-a="0">拍照記錄、立刻打給動物醫院</button>
+      <p class="why">自行催吐可能造成吸入性肺炎；黃金期約 2 小時，交給獸醫判斷。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 15 回顧 -->
+<section class="slide">
+  <div class="inner">
+    <p class="kicker nocheck">重點回顧</p>
+    <h2>記住這三句話</h2>
+    <div class="grid g3">
+      <div class="card"><div class="emoji">⚖️</div><h3>看物種、看體重</h3><p>人能吃 ≠ 毛孩能吃；體重越輕，同樣的量越危險。</p></div>
+      <div class="card"><div class="emoji">⏳</div><h3>沒症狀 ≠ 沒事</h3><p>葡萄、洋蔥、木糖醇都可能延遲發作。</p></div>
+      <div class="card"><div class="emoji">📞</div><h3>先打電話，不要自己催吐</h3><p>拍包裝、記時間、立刻聯絡動物醫院。</p></div>
+    </div>
+    <div class="card" style="margin-top:20px;font-size:14px">
+      <b>資料來源（經由 LLM Wiki 整理）</b>：Merck Veterinary Manual（巧克力、洋蔥大蒜、葡萄、木糖醇）；FDA Paws Off Xylitol；ASPCA People Foods to Avoid Feeding Your Pets；上弦動物醫院衛教；中華民國保護動物協會。本簡報為衛教用途，不能取代獸醫診斷。
+    </div>
+  </div>
+</section>
+
+</main>
+<nav class="ctrl">
+  <button id="prev" aria-label="上一頁">←</button>
+  <span id="count"></span>
+  <button id="next" aria-label="下一頁">→</button>
+  <button id="theme" aria-label="切換深淺色">◐</button>
+</nav>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+let i=0;
+try{const h=parseInt(location.hash.slice(1));if(h>0&&h<=slides.length)i=h-1}catch(e){}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.classList.toggle('active',k===i));
+  document.getElementById('count').textContent=(i+1)+' / '+slides.length;
+  document.getElementById('bar').style.width=((i+1)/slides.length*100)+'%';history.replaceState(null,'','#'+(i+1));}
+document.getElementById('prev').onclick=()=>show(i-1);
+document.getElementById('next').onclick=()=>show(i+1);
+document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(i+1)}if(['ArrowLeft','PageUp'].includes(e.key))show(i-1)});
+let sx=null;document.addEventListener('touchstart',e=>sx=e.touches[0].clientX);
+document.addEventListener('touchend',e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)show(i+(d<0?1:-1));sx=null});
+document.getElementById('theme').onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark'};
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  q.querySelectorAll('button').forEach(x=>x.classList.add(x.dataset.a==='0'?'right':'wrong'));q.classList.add('done')}));
+window.addEventListener('hashchange',()=>{const h=parseInt(location.hash.slice(1));if(h>0&&h-1!==i)show(h-1)});
+show(i);
+</script>
+</body>
+</html>
