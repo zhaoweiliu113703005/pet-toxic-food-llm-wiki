@@ -1,5 +1,7 @@
 # Loop / Graph 設計
 
+相關紀錄：[檢查紀錄 check-log.md](check-log.md) ・ [語意審查紀錄 review-log.md](review-log.md)
+
 ## 流程圖（最終版）
 
 ```mermaid
