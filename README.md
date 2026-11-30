@@ -17,7 +17,6 @@
 | `docs/workflow.md` | Loop / Graph 設計 |
 | `docs/check-log.md` | 檢查器實際執行紀錄 |
 | `docs/review-log.md` | 語意審查紀錄 |
-| `docs/reflection.md` | 反思 |
 | `log.md` | Wiki 操作紀錄（討論 → ingest → lint → query） |
 
 ## 本機執行檢查
