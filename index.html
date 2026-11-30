@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>寵物危險食物 LLM Wiki</title>
+<style>
+:root{--bg:#fbf7f1;--card:#fff;--ink:#2b2420;--muted:#7a6d63;--line:#eadfd3;--accent:#d9622b;--soft:#fde8dc}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1c1917;--card:#26221f;--ink:#f3ece6;--muted:#b3a69b;--line:#3b3430;--accent:#f0874f;--soft:#3d2a20}}
+:root[data-theme="dark"]{--bg:#1c1917;--card:#26221f;--ink:#f3ece6;--muted:#b3a69b;--line:#3b3430;--accent:#f0874f;--soft:#3d2a20}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.7}
+main{max-width:920px;margin:0 auto;padding:56px 24px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.2;margin:8px 0 12px}
+.k{color:var(--accent);font-weight:700;letter-spacing:.1em;font-size:13px}
+.lead{color:var(--muted);font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:28px}
+a.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;color:var(--ink);text-decoration:none;transition:transform .15s,border-color .15s}
+a.card:hover{transform:translateY(-2px);border-color:var(--accent)}
+a.card b{display:block;font-size:19px;margin-bottom:4px}
+a.card span{color:var(--muted);font-size:15px}
+a.main{background:var(--soft);border-color:var(--accent)}
+.flow{margin-top:32px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;font-size:15px}
+.flow code{font-family:inherit;color:var(--accent);font-weight:700}
+footer{margin-top:28px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+  <div class="k">LLM WIKI · 教學 HTML 簡報 · 第十週作業</div>
+  <h1>🐾 毛孩不能吃的人類食物</h1>
+  <p class="lead">用 8 篇來源（Merck 獸醫手冊、FDA、ASPCA、台灣動物醫院、保護動物協會）建立 LLM Wiki，再由 Wiki 產生教學簡報；每個數字都能從簡報 → Wiki → 原始資料一路追回去。</p>
+  <div class="grid">
+    <a class="card main" href="slides/"><b>📽 教學簡報</b><span>15 張，給沒養過寵物的人看</span></a>
+    <a class="card" href="viewer.html?f=wiki/index.md"><b>📚 LLM Wiki</b><span>10 頁知識頁＋8 篇原始筆記</span></a>
+    <a class="card" href="viewer.html?f=docs/workflow.md"><b>🔁 Loop / Graph 設計</b><span>流程圖、哪裡重跑、為什麼</span></a>
+    <a class="card" href="viewer.html?f=docs/check-log.md"><b>✅ 檢查紀錄</b><span>check.py 5 次實際執行＋故障注入測試</span></a>
+    <a class="card" href="viewer.html?f=docs/review-log.md"><b>🔍 語意審查紀錄</b><span>自動檢查抓不到的 6 個問題</span></a>
+    <a class="card" href="viewer.html?f=docs/reflection.md"><b>💭 反思</b><span>哪個節點最常錯、檢查前移到哪</span></a>
+  </div>
+  <div class="flow">流程：<code>討論範圍</code> → <code>取得資料</code> → <code>Ingest</code> → <code>更新 Wiki</code> ⟲ <code>Wiki Lint</code> → <code>Query</code> → <code>大綱</code> → <code>生成簡報</code> ⟲ <code>自動檢查</code> ⟲ <code>語意審查</code> ⟲ <code>版面檢查</code> → <code>發布</code></div>
+  <footer>衛教用途，不能取代獸醫診斷。原始資料筆記為重點改寫，原文請見各來源連結。</footer>
+</main>
+</body>
+</html>
