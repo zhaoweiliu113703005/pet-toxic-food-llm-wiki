@@ -4,25 +4,27 @@
 
 ## 流程圖（最終版）
 
+（圖片版：[flowchart.png](https://pet-toxic-food-llm-wiki.vercel.app/docs/flowchart.png)）
+
 ```mermaid
-flowchart TD
-  A[0. 討論範圍<br/>主題・讀者・來源標準・衝突規則] --> B[1. 取得資料<br/>8 篇來源]
-  B --> C[2. Ingest<br/>寫 raw/S#.md 筆記]
-  C --> D[3. 更新 Wiki 頁<br/>每行標 S#]
-  D --> E{4. Wiki Lint<br/>W1 引用 / W2 數字溯源<br/>＋衝突裁決 A>B>C}
-  E -- 失敗 / 發現衝突 --> D
-  E -- 缺資料 --> B
-  E -- 通過 --> F[5. Query Wiki<br/>讀 index → 讀頁面]
-  F --> G[6. 產生大綱<br/>每張對應 Wiki 頁]
-  G --> H[7. 生成簡報<br/>數字照抄 + data-wiki]
-  H --> I{8. 自動檢查 check.py<br/>P1 溯源 P2 數字 P3 禁用說法<br/>P4 覆蓋率 P5 標題 P6 物種-數字}
-  I -- 失敗：只重生錯的那張 --> H
-  I -- 通過 --> J{9. LLM 語意審查<br/>逐張對照 Wiki 原文}
-  J -- 意思錯 / 過度概括 --> H
-  J -- Wiki 本身不足 --> D
-  J -- 通過 --> K{10. 版面檢查<br/>Playwright 桌機＋手機截圖}
-  K -- 跑版 --> H
-  K -- 通過 --> L[11. 發布<br/>GitHub + Vercel]
+flowchart BT
+  subgraph W["① 建立 Wiki"]
+    direction LR
+    A["0 討論範圍"] --> B["1 取得資料"] --> C["2 Ingest<br/>raw/S#"] --> D["3 更新 Wiki<br/>每行標 S#"] --> E{{"4 Wiki Lint<br/>引用・數字・衝突"}}
+    E -- "失敗/衝突" --> D
+    E -. "缺資料" .-> B
+  end
+  subgraph P["② 產生簡報"]
+    direction LR
+    F["5 Query Wiki"] --> G["6 大綱"] --> H["7 生成簡報"] --> I{{"8 check.py<br/>P1–P6"}} --> J{{"9 LLM<br/>語意審查"}} --> K{{"10 版面檢查"}} --> L(["11 發布"])
+    I -- "只重生錯的那張" --> H
+    J -- "意思錯" --> H
+    K -- "跑版" --> H
+  end
+  E -- "通過" --> F
+  J -. "Wiki 不足" .-> D
+  classDef chk fill:#fff3d1,stroke:#c98a00,color:#2b2420
+  class E,I,J,K chk
 ```
 
 ## 文字說明
